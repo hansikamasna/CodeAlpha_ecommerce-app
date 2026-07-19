@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-black text-white px-6 py-3 text-sm font-medium tracking-widest uppercase transition-all duration-300 hover:bg-hover;
+  }
+
+  .btn-outline {
+    @apply border border-black text-black px-6 py-3 text-sm font-medium tracking-widest uppercase transition-all duration-300 hover:bg-black hover:text-white;
+  }
+
+  .input-field {
+    @apply w-full border border-gray-300 px-4 py-3 text-sm outline-none focus:border-black transition-colors duration-200 bg-white;
+  }
+
+  .product-card {
+    @apply  cursor-pointer;
+  }
+
+  .product-card-img {
+    @apply overflow-hidden bg-accent aspect-[3/4] w-full;
+  }
+
+  .product-card-img img {
+    @apply w-full h-full object-cover transition-transform duration-500 group-hover:scale-105;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000;
+}
+
+/* Splash screen */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: splashFade 0.6s ease-in-out 2s forwards;
+}
+
+@keyframes splashFade {
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
